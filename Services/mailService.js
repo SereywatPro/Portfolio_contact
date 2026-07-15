@@ -34,7 +34,7 @@ const buildContactEmail = (name, phone, email, message, year) => `
  
             <!-- Header -->
             <tr>
-              <td style="padding:40px 32px 32px 32px;background:linear-gradient(160deg,#12a86b 0%,#0a7a4d 100%);text-align:center;">
+              <td style="padding:40px 32px 32px 32px;background:linear-gradient(160deg, #a89612 0%, #207a0a 100%);text-align:center;">
                 <h1 style="margin:0;font-size:24px;line-height:1.3;font-weight:800;color:#ffffff;">New message from ${name}</h1>
                 <p style="margin:10px 0 0 0;font-size:14px;line-height:1.6;color:#d3f3e2;">Sent through the portfolio contact form</p>
               </td>
@@ -95,13 +95,14 @@ const buildContactEmail = (name, phone, email, message, year) => `
                 <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:0 auto 8px auto;">
                   <tr>
                     <td align="center" style="border-radius:14px;background-color:#12a86b;box-shadow:0 8px 20px rgba(18,168,107,0.30);">
-                      <a href="mailto:${email}" style="display:inline-block;padding:16px 34px;font-size:15px;line-height:1;font-weight:700;color:#ffffff;text-decoration:none;border-radius:14px;">
-                        💬 Reply to ${name}
+                      <a href="mailto:${email}" style="display:inline-block;padding:16px 34px;font-size:15px;line-height:1;font-weight:700;color:#ffffff;text-decoration:none;border-radius:14px; background-color: oklch(76.9% .188 70.08);
+;">
+                         💬Reply to ${name}
                       </a>
                     </td>
                   </tr>
                 </table>
-                <p style="margin:16px 0 0 0;text-align:center;font-size:13px;line-height:1.6;color:#9ca3af;">Sent via the contact form on watportfolio.com</p>
+                <p style="margin:16px 0 0 0;text-align:center;font-size:13px;line-height:1.6;color:#9ca3af;">Sent via the contact form on https://portfolio.sereywatapps.duckdns.org</p>
               </td>
             </tr>
  
@@ -123,7 +124,7 @@ const sendContactEmail = async ({ name, phone, email, message, year }) => {
   const adminInbox = "keosereywat75@gmail.com";
 
   return await sendMailWithFallback({
-    from: `${name} via portfolio <noreply@watportfolio.com>`,
+    from: `${name} via portfolio <${process.env.MAILER_USER}>`,
     to: adminInbox,
     replyTo: email,
     subject: `New contact form submission from ${name}`,

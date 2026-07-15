@@ -7,12 +7,12 @@ const mailService = require("../Services/mailService");
 const modelContact = {
     addDataToDB: async function (name, phone, email, message) {
         
-        const arr = [name, phone, email];
-        const conn = await pool.getConnection();
+      const arr = [name, phone, email];
+      const conn = await pool.getConnection();
+      console.log("TEST");
         try {
     
             await conn.beginTransaction();
-
             const [contact] = await conn.execute(
               `INSERT INTO contact_parents (name, phone, email) 
                  VALUES (?, ?, ?) 
@@ -21,11 +21,13 @@ const modelContact = {
                     phone = VALUES(phone), 
                     id = LAST_INSERT_ID(id)`,
               [name, phone, email],
-            );
+          );
+          
+          
 
             const parentsID = contact.insertId;
             
-            const [result] = await conn.query(
+            const [result] = await conn.execute(
               "insert into contact (parent_id, message) value (?, ?)",
               [parentsID, message],
             );
@@ -53,9 +55,11 @@ const sendEmail = async (body) => {
     
     if (!name || !phone || !email || !message) {
         throw createAppError("Field in body not found", 400);
-    }
-
-    const addContact = await modelContact.addDataToDB(name, phone, email, message);
+  }
+  
+  
+  const addContact = await modelContact.addDataToDB(name, phone, email, message);
+  console.log("TEST");
     
     const result = await modelContact.getContactById(addContact);
     if (!result) {

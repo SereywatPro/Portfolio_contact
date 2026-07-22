@@ -8,9 +8,7 @@ const globalErrorHandler = require("./Middleware/errorHandling");
 const createAppError = require("./utils/appError");
 app.use(helmet());
 
-const allowList = [
-  "https://portfolio.sereywatapps.duckdns.org",
-];
+const allowList = [process.env.ALLOWED_ORIGINS];
 
 const corsOptions = {
   origin: function (origin, callback) {
